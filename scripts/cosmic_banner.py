@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the profile's cosmic artwork: header banner and divider.
+"""Draw the profile's cosmic artwork: header banner.
 
 The TON 618 black hole is ray-traced separately by scripts/ton618.py.
 
@@ -166,22 +166,6 @@ def banner(w, h, rng):
     return Image.fromarray(tone(img))
 
 
-# -------------------------------------------------------------- divider ----
-
-def divider(w, h, rng):
-    u = np.linspace(0, 1, w, dtype=np.float32)
-    n = value_noise((1, w), 18, rng)[0]
-    t = u * 3.0 + n * 0.6
-    col = spectral(t)
-    col *= (0.6 + 0.4 * np.cos(u * 2 * np.pi * 40 + n * 6))[:, None]
-    col = np.repeat(col[None], h, axis=0)
-    # sliced, slanted ends like the reference
-    yy, xx = np.mgrid[0:h, 0:w]
-    alpha = ((xx + (h - yy)) > 0) & ((xx - yy) < w - h)
-    rgba = np.dstack([col, alpha.astype(np.float32)])
-    return Image.fromarray((np.clip(rgba, 0, 1) * 255).astype(np.uint8), "RGBA")
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("-o", "--out", default="assets", type=Path)
@@ -193,8 +177,7 @@ def main():
     rng = np.random.default_rng(args.seed)
     args.out.mkdir(parents=True, exist_ok=True)
     banner(args.width, args.height, rng).save(args.out / "banner.png", optimize=True)
-    divider(1600, 18, rng).save(args.out / "divider.png", optimize=True)
-    print(f"wrote banner.png, divider.png to {args.out}/")
+    print(f"wrote banner.png to {args.out}/")
 
 
 if __name__ == "__main__":

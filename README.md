@@ -27,10 +27,6 @@
 </table>
 
 <p align="center">
-  <img src="assets/divider.png" alt="" width="100%"/>
-</p>
-
-<p align="center">
   <img src="https://skillicons.dev/icons?i=ts,java,py,dart,nodejs,bun,express,react,flutter,mysql,redis,aws,docker,grafana,linux,git&perline=16" alt="Tech stack"/>
 </p>
 
