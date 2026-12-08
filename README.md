@@ -79,7 +79,7 @@ I treat **AI as part of the engineering toolchain**: I work daily with **Claude 
 ### GitHub Trophies
 
 <p align="center">
-  <img src="assets/trophies.svg" alt="Pixel-art GitHub trophies"/>
+  <img src="assets/trophies.svg?v=olympic" alt="Pixel-art GitHub trophies"/>
 </p>
 
 <p align="center">
