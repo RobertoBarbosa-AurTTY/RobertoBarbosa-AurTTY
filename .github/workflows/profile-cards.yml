@@ -35,7 +35,7 @@ jobs:
       - name: Draw pixel trophies
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/pixel_trophies.py "${{ github.repository_owner }}" -o assets/trophies.svg
+        run: python3 scripts/pixel_trophies.py "${{ github.repository_owner }}" -o assets/pixel-trophies.svg
 
       - name: Commit
         run: |
