@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Draw the profile's cosmic artwork: header banner, ringed planet and divider.
+"""Draw the profile's cosmic artwork: header banner and divider.
+
+The TON 618 black hole is ray-traced separately by scripts/ton618.py.
 
 Everything is procedural (value noise + domain warping), so the images can be
 regenerated with a different seed or size at any time:
@@ -164,52 +166,6 @@ def banner(w, h, rng):
     return Image.fromarray(tone(img))
 
 
-# --------------------------------------------------------------- planet ----
-
-def planet(size, rng):
-    s = size
-    yy, xx = np.mgrid[0:s, 0:s].astype(np.float32)
-    x, y = (xx - s / 2) / (s / 2), (yy - s / 2) / (s / 2)
-
-    # Tilt everything so the ring runs bottom-right to top-left.
-    a = np.deg2rad(-38)
-    xr = x * np.cos(a) - y * np.sin(a)
-    yr = x * np.sin(a) + y * np.cos(a)
-
-    R = 0.36
-    r2 = xr * xr + yr * yr
-    inside = r2 < R * R
-    zs = np.sqrt(np.clip(R * R - r2, 0, None)) / R
-    light = np.clip(0.25 + 0.75 * (-xr * 0.5 - yr * 0.6 + zs * 0.7) / R * 0.9, 0, 1)
-    bands = fbm((s, s), s * 0.15, rng)
-    body = spectral(0.30 + yr * 0.6 + bands * 0.25) * 0.55 + 0.45
-    body = body * light[..., None]
-    body *= (zs ** 0.25)[..., None]
-
-    # Ring: ellipse in the tilted frame, squashed vertically.
-    ry = yr / 0.22
-    rr = np.sqrt(xr * xr + ry * ry)
-    inner, outer = 0.55, 1.0
-    t = (rr - inner) / (outer - inner)
-    on_ring = (t > 0) & (t < 1)
-    ring = spectral(0.15 + t * 0.85) * (0.75 + 0.25 * np.cos(t * 60))[..., None]
-    ring_alpha = np.where(on_ring, np.sin(np.clip(t, 0, 1) * np.pi) ** 0.6, 0) * 0.95
-
-    # The planet hides the back half of the ring (above in tilted frame).
-    behind = inside & (yr < 0)
-    ring_alpha = np.where(behind, 0, ring_alpha)
-
-    rgba = np.zeros((s, s, 4), np.float32)
-    rgba[..., :3] = np.where(inside[..., None], body, 0)
-    rgba[..., 3] = inside.astype(np.float32)
-    a_ = ring_alpha[..., None]
-    rgba[..., :3] = rgba[..., :3] * (1 - a_) + ring * a_
-    rgba[..., 3] = np.maximum(rgba[..., 3], ring_alpha)
-
-    img = Image.fromarray((np.clip(rgba, 0, 1) * 255).astype(np.uint8), "RGBA")
-    return img.filter(ImageFilter.GaussianBlur(0.6))
-
-
 # -------------------------------------------------------------- divider ----
 
 def divider(w, h, rng):
@@ -237,9 +193,8 @@ def main():
     rng = np.random.default_rng(args.seed)
     args.out.mkdir(parents=True, exist_ok=True)
     banner(args.width, args.height, rng).save(args.out / "banner.png", optimize=True)
-    planet(520, rng).save(args.out / "planet.png", optimize=True)
     divider(1600, 18, rng).save(args.out / "divider.png", optimize=True)
-    print(f"wrote banner.png, planet.png, divider.png to {args.out}/")
+    print(f"wrote banner.png, divider.png to {args.out}/")
 
 
 if __name__ == "__main__":

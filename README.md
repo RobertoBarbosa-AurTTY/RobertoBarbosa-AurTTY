@@ -21,7 +21,7 @@
       <p>I treat <strong>AI as part of the engineering toolchain</strong>: I work daily with <strong>Claude Code</strong>, build custom agents and skills for my own workflow, and keep the same bar for every change, whoever wrote it: reviewed, tested and understood.</p>
     </td>
     <td align="center" width="32%">
-      <img src="assets/planet.png" alt="Ringed planet" width="200"/>
+      <img src="assets/ton618.png" alt="TON 618 black hole" width="300"/>
     </td>
   </tr>
 </table>
