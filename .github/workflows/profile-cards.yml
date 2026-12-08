@@ -30,8 +30,12 @@ jobs:
             fi
           }
           mkdir -p assets
-          fetch trophies "https://github-profile-trophy.screw-hand.vercel.app/?username=$USER&theme=tokyonight&no-frame=true&no-bg=true&margin-w=8&column=-1&rank=-UNKNOWN&title=Commits,MultiLanguage,Repositories,PullRequest,Stars,Followers"
           fetch streak "https://streak-stats.demolab.com/?user=$USER&theme=tokyonight&hide_border=true&background=00000000"
+
+      - name: Draw pixel trophies
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/pixel_trophies.py "${{ github.repository_owner }}" -o assets/trophies.svg
 
       - name: Commit
         run: |

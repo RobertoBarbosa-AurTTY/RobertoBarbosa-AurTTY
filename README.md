@@ -79,14 +79,14 @@ I treat **AI as part of the engineering toolchain**: I work daily with **Claude 
 ### GitHub Trophies
 
 <p align="center">
-  <img src="assets/trophies.svg" alt="GitHub trophies"/>
+  <img src="assets/trophies.svg" alt="Pixel-art GitHub trophies"/>
 </p>
 
 <p align="center">
   <img src="assets/streak.svg" alt="GitHub streak"/>
 </p>
 
-<p align="center"><sub>Cards refreshed daily by a GitHub Action.</sub></p>
+<p align="center"><sub>Pixel-art trophies drawn by <a href="scripts/pixel_trophies.py">my own script</a>, refreshed daily by a GitHub Action.</sub></p>
 
 ---
 
