@@ -1,0 +1,42 @@
+name: Profile cards
+
+# Third-party card services go down often. Fetch the SVGs once a day and
+# commit them, so the README always shows the last good version.
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch cards
+        env:
+          USER: ${{ github.repository_owner }}
+        run: |
+          fetch() {
+            # Keep the previous file unless the response is a real SVG.
+            if curl -fsSL -m 60 "$2" -o /tmp/card.svg && grep -q '<svg' /tmp/card.svg; then
+              mv /tmp/card.svg "assets/$1.svg"
+            else
+              echo "::warning::$1 not updated, keeping the previous version"
+            fi
+          }
+          mkdir -p assets
+          fetch trophies "https://github-profile-trophy.screw-hand.vercel.app/?username=$USER&theme=tokyonight&no-frame=true&no-bg=true&margin-w=8&column=-1&rank=-UNKNOWN&title=Commits,MultiLanguage,Repositories,PullRequest,Stars,Followers"
+          fetch streak "https://streak-stats.demolab.com/?user=$USER&theme=tokyonight&hide_border=true&background=00000000"
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || git commit -m "Update profile cards"
+          git push
