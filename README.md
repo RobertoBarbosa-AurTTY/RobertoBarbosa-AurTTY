@@ -1,27 +1,38 @@
-<h1 align="center">Roberto Carlos</h1>
-
 <p align="center">
-  <strong>Full-Stack Software Developer · AI-Assisted Engineering</strong><br/>
-  Backend TypeScript Developer at Carajás Home Center · Maceió, Brazil
+  <img src="assets/banner.png" alt="Cosmic banner" width="100%"/>
 </p>
 
+<table align="center">
+  <tr>
+    <td align="center" colspan="2">
+      <a href="https://robertobarbosa-rc.netlify.app/"><img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"/></a>
+      <a href="https://linkedin.com/in/robertobarbosa-rc"><img src="https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiByeD0iMyIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik02LjUgOS41aDIuNlYxOEg2LjV6TTcuOCA1LjZhMS41IDEuNSAwIDEgMSAwIDMgMS41IDEuNSAwIDAgMSAwLTN6TTEwLjkgOS41aDIuNXYxLjJjLjQtLjcgMS4zLTEuNCAyLjYtMS40IDIuNyAwIDMuMiAxLjggMy4yIDQuMVYxOGgtMi42di00YzAtMSAwLTIuMi0xLjQtMi4ycy0xLjYgMS4xLTEuNiAyLjFWMThoLTIuN3oiIGZpbGw9IiMwMDAiLz48L3N2Zz4=" alt="LinkedIn"/></a>
+      <a href="mailto:robertobarbosa.osg@gmail.com"><img src="https://img.shields.io/badge/Gmail-000000?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"/></a>
+      <a href="https://github.com/RobertoBarbosa-AurTTY?tab=repositories"><img src="https://img.shields.io/badge/Repos-000000?style=for-the-badge&logo=github&logoColor=white" alt="Repositories"/></a>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><h3>Hey there! I'm Roberto 👋</h3></td>
+  </tr>
+  <tr>
+    <td width="68%">
+      <p><strong>Full-Stack Developer &amp; AI-Assisted Engineering</strong> · Backend TypeScript at Carajás Home Center</p>
+      <p>I'm based in Maceió, Brazil, and focused on <strong>backend systems that keep real operations running</strong>: integration services, scheduled data pipelines and APIs in <strong>TypeScript</strong>, with working experience in <strong>Java</strong> and <strong>Python</strong>, and front-ends in <strong>React</strong> and <strong>Flutter</strong>.</p>
+      <p>I treat <strong>AI as part of the engineering toolchain</strong>: I work daily with <strong>Claude Code</strong>, build custom agents and skills for my own workflow, and keep the same bar for every change, whoever wrote it: reviewed, tested and understood.</p>
+    </td>
+    <td align="center" width="32%">
+      <img src="assets/planet.png" alt="Ringed planet" width="200"/>
+    </td>
+  </tr>
+</table>
+
 <p align="center">
-  <a href="https://linkedin.com/in/robertobarbosa-rc"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="https://robertobarbosa-rc.netlify.app/"><img src="https://img.shields.io/badge/Portfolio-24292F?style=flat-square&logo=googlechrome&logoColor=white" alt="Portfolio"/></a>
-  <a href="mailto:robertobarbosa.osg@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"/></a>
+  <img src="assets/divider.png" alt="" width="100%"/>
 </p>
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=ts,java,py,dart,nodejs,bun,express,react,flutter,mysql,redis,aws,docker,grafana,linux,git&perline=16" alt="Tech stack"/>
 </p>
-
----
-
-### About
-
-Full-stack developer focused on **backend systems that keep real operations running**. I design and maintain integration services, scheduled data pipelines and APIs in **TypeScript**, with working experience in **Java** and **Python**, and build front-ends with **React** and **Flutter**.
-
-I treat **AI as part of the engineering toolchain**: I work daily with **Claude Code**, build custom agents and skills for my own workflow, and keep the same bar for every change, whoever wrote it: reviewed, tested and understood.
 
 ---
 
