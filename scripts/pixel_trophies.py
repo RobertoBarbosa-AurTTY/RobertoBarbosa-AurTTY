@@ -122,57 +122,47 @@ MINI = {
     "?": ["##.", "..#", ".#.", "...", ".#."],
 }
 
-# --- Sprites (20x20) ------------------------------------------------------
-# O outline, H highlight, M main, S shade, P plinth, Q plinth top
+# --- Sprites ----------------------------------------------------------------
+# O outline, H highlight, M main, S shade
 
 CUP = [
-    "....................",
-    ".....OOOOOOOOOO.....",
-    "....OHHHHHHHHHHO....",
-    ".OOOOHMMMMMMMMSOOOO.",
-    "O..OHHMMMMMMMMSSO..O",
-    "O..OHHMMMMMMMMSSO..O",
-    "O..OHHMMMMMMMMSSO..O",
-    ".O.OHHMMMMMMMMSSO.O.",
-    "..OOOHHMMMMMMSSOOO..",
-    "....OOHMMMMMMSOO....",
-    ".....OOHMMMMSOO.....",
-    "......OOOMSOOO......",
-    "........OMSO........",
-    "........OMSO........",
-    ".......OHMMSO.......",
-    "......OOOOOOOO......",
-    ".....OQQQQQQQQO.....",
-    ".....OPPPPPPPPO.....",
-    ".....OPPPPPPPPO.....",
-    ".....OOOOOOOOOO.....",
+    "......OOOOOOOOOO......",
+    ".....OHHHHHHHHHHO.....",
+    ".....OOOOOOOOOOOO.....",
+    ".SSSSOHHMMMMMMSSOSSSS.",
+    "S....OHHMMMMMMSSO....S",
+    "S....OHHMMMMMMSSO....S",
+    "S....OHHMMMMMMSSO....S",
+    ".S...OHHMMMMMMSSO...S.",
+    "..S..OHHMMMMMMSSO..S..",
+    "...SSOOHMMMMMMSOOSS...",
+    "......OOHMMMMSOO......",
+    ".......OOHMMSOO.......",
+    ".........OMSO.........",
+    ".........OMSO.........",
+    "........OOMSOO........",
+    ".........OMSO.........",
+    ".......OOHMMSOO.......",
+    "......OHHMMMMMSO......",
+    "......OOOOOOOOOO......",
 ]
 
-# laurel wreath around the cup (SS and SSS)
-LAUREL_MASK = [
-    "....................",
-    "....................",
-    "....................",
-    "....................",
-    "....................",
-    "L..................L",
-    "DL................LD",
-    "L.................L.",
-    "DL...............LD.",
-    ".L................L.",
-    ".DL..............LD.",
-    "..L..............L..",
-    "..DL............LD..",
-    "...LL..........LL...",
-    "....DL........LD....",
-    "....................",
-    "....................",
-    "....................",
-    "....................",
-    "....................",
+# 5-point star emblem on the cup body (S and up)
+EMBLEM = [
+    "..#..",
+    "#####",
+    ".###.",
+    ".#.#.",
 ]
 
-SPARKLES = [(1, 0), (17, 1), (0, 14), (18, 16)]  # grid cells, SSS only
+# two-frame torch flame (S and up). R outer, Y middle, W core
+FLAME = [
+    ["...R..", "..RR..", ".RYR..", ".RYYR.", "RYWYRR", "RYWWYR", ".RYYR."],
+    ["..R...", "..RR..", "..RYR.", ".RYYR.", "RRYWYR", "RYWWYR", ".RYYR."],
+]
+FLAME_COLORS = {"R": "#ff757f", "Y": "#ffc777", "W": "#fff6d0"}
+
+CONFETTI = ["#ff757f", "#ffc777", "#9ece6a", "#7dcfff", "#c099ff", "#ff9e64"]
 
 
 # --- SVG helpers ------------------------------------------------------------
@@ -242,7 +232,7 @@ def rng(seed):
 
 # --- Trophy card ------------------------------------------------------------
 
-CARD_W, CARD_H = 232, 216
+CARD_W, CARD_H = 232, 244
 PX = 4  # sprite pixel size
 
 
@@ -254,12 +244,38 @@ def rank_for(value, thresholds):
     return idx
 
 
-# handles are drawn in the shade color so they read on the dark card
-CUP = [
-    "".join("S" if ch == "O" and 3 <= ry <= 8 and (rx < 4 or rx > 15) else ch
-            for rx, ch in enumerate(row))
-    for ry, row in enumerate(CUP)
-]
+def rays(cx, cy, radius, color, count=14):
+    """Sunburst behind the trophy, alternate wedges filled."""
+    import math
+    out = []
+    step = 2 * math.pi / count
+    for i in range(0, count, 2):
+        a0, a1 = i * step - math.pi / 2, (i + 1) * step - math.pi / 2
+        pts = [(cx, cy),
+               (cx + radius * math.cos(a0), cy + radius * math.sin(a0)),
+               (cx + radius * math.cos(a1), cy + radius * math.sin(a1))]
+        out.append('<polygon points="%s" fill="%s"/>'
+                   % (" ".join(f"{x:.0f},{y:.0f}" for x, y in pts), color))
+    return out
+
+
+def wreath(cx, cy, radius, light, dark):
+    """Laurel branches on both sides, leaves snapped to the pixel grid."""
+    import math
+    out = []
+    for side in (-1, 1):
+        for k, deg in enumerate(range(130, 242, 8)):
+            a = math.radians(deg)
+            x = cx + side * radius * math.cos(a) * -1
+            y = cy - radius * math.sin(a)
+            gx, gy = int(x // PX) * PX, int(y // PX) * PX
+            out.append(rect(gx, gy, PX, PX, light))
+            # leaf points outward, alternating up and down
+            ox = side * PX
+            oy = -PX if k % 2 == 0 else PX
+            out.append(rect(gx + ox, gy + oy, PX, PX, dark if k % 2 else light))
+            out.append(rect(gx - ox, gy, PX, PX, dark))
+    return out
 
 
 def card(x, y, n, name, value, thresholds, titles):
@@ -268,6 +284,9 @@ def card(x, y, n, name, value, thresholds, titles):
     main, light, shade = RANK_COLORS[rank]
     locked = idx < 0
     out = [f'<g transform="translate({x},{y})">']
+    clip = f"c{n}"
+    out.append(f'<clipPath id="{clip}"><rect x="4" y="4" width="{CARD_W - 8}" '
+               f'height="{CARD_H - 8}"/></clipPath>')
 
     # body + neon pixel border with notched corners
     out.append(rect(0, 0, CARD_W, CARD_H, shade if not locked else MUTED))
@@ -275,90 +294,107 @@ def card(x, y, n, name, value, thresholds, titles):
     out.append(rect(4, 4, CARD_W - 8, CARD_H - 8, CARD))
     for cx_, cy_ in [(0, 0), (CARD_W - 4, 0), (0, CARD_H - 4), (CARD_W - 4, CARD_H - 4)]:
         out.append(rect(cx_, cy_, 4, 4, BG))
-    # bright corner ticks
     if not locked:
         for cx_, cy_ in [(4, 4), (CARD_W - 12, 4), (4, CARD_H - 6), (CARD_W - 12, CARD_H - 6)]:
             out.append(rect(cx_, cy_, 8, 2, main))
 
+    cx = CARD_W // 2
+    sx = cx - len(CUP[0]) * PX // 2
+    sy = 70                       # cup top
+    body_cy = sy + 6 * PX         # middle of the cup body
+    cup_bottom = sy + len(CUP) * PX
+
+    out.append(f'<g clip-path="url(#{clip})">')
+    # sunburst
+    if not locked:
+        pulse = ' class="pulse"' if idx >= 3 else ""
+        out.append(f'<g opacity="0.12"{pulse}>'
+                   + "".join(rays(cx, body_cy, 170, main)) + "</g>")
     # starfield
     r = rng(n * 7919 + 17)
-    for _ in range(14):
+    for _ in range(16):
         sx_ = 8 + next(r) % (CARD_W - 16)
-        sy_ = 30 + next(r) % 90
+        sy_ = 40 + next(r) % 110
         op = (1 + next(r) % 3) / 10
         out.append(rect(sx_ // 2 * 2, sy_ // 2 * 2, 2, 2, STAR, f' opacity="{op}"'))
-
-    cx = CARD_W // 2
+    # confetti (SS and up)
+    if idx >= 4:
+        for k in range(18):
+            cx2 = 10 + next(r) % (CARD_W - 20)
+            cy2 = 30 + next(r) % 120
+            col = CONFETTI[next(r) % len(CONFETTI)]
+            w = 4 if k % 3 else 2
+            delay = (next(r) % 20) / 10
+            out.append(f'<g class="fall" style="animation-delay:-{delay}s">'
+                       + rect(cx2 // 2 * 2, cy2 // 2 * 2, w, 2 if w == 4 else 4, col)
+                       + "</g>")
+    out.append("</g>")
 
     # header: category left, rank badge right
     out += text(name, 14, 14, 2, DIM)
-    badge = rank
-    bw = text_width(badge, 3)
-    out += text(badge, CARD_W - 14 - bw, 12, 3, main if not locked else MUTED, OUTLINE)
+    bw = text_width(rank, 3)
+    out += text(rank, CARD_W - 14 - bw, 12, 3, main if not locked else MUTED, OUTLINE)
 
-    # dithered aura behind the cup
-    sx = cx - len(CUP[0]) * PX // 2
-    sy = 42
-    acx, acy = cx, sy + 40
-    if not locked:
-        aura = []
-        for gy in range(-14, 15):
-            for gx in range(-14, 15):
-                d = (gx * gx + gy * gy) ** 0.5
-                if d < 7 or (d < 11 and (gx + gy) % 2 == 0) or (d < 14 and gx % 2 == 0 and gy % 2 == 0):
-                    aura.append(rect(acx + gx * PX - 2, acy + gy * PX - 2, PX, PX, main))
-        pulse = ' class="pulse"' if idx >= 3 else ""
-        out.append(f'<g opacity="0.13"{pulse}>' + "".join(aura) + "</g>")
+    # laurel wreath: green for B/A, gold from S up
+    if idx >= 1:
+        leaves = LAUREL if idx >= 3 else ("#9ece6a", "#4f7a2a")
+        out += wreath(cx, body_cy + 4, 15 * PX, *leaves)
 
     # cup
-    colors = {"O": OUTLINE, "H": light, "M": main, "S": shade,
-              "P": PLINTH[0], "Q": PLINTH[1]}
-    out += sprite(CUP, sx, sy, PX, colors)
-    if rank in ("SS", "SSS"):
-        out += sprite(LAUREL_MASK, sx, sy, PX, {"L": LAUREL[0], "D": LAUREL[1]})
-    # shine on the cup
+    out += sprite(CUP, sx, sy, PX, {"O": OUTLINE, "H": light, "M": main, "S": shade})
     if not locked:
-        out.append(rect(sx + 6 * PX, sy + 4 * PX, PX, PX, "#ffffff", ' opacity="0.9"'))
-        out.append(rect(sx + 6 * PX, sy + 5 * PX, PX, PX * 2, "#ffffff", ' opacity="0.5"'))
+        out.append(rect(sx + 7 * PX, sy + 4 * PX, PX, PX, "#ffffff", ' opacity="0.9"'))
+        out.append(rect(sx + 7 * PX, sy + 5 * PX, PX, PX * 2, "#ffffff", ' opacity="0.5"'))
     else:
         out += bitmap(FONT["?"], cx - 5, sy + 4 * PX, 2, OUTLINE)
+    if idx >= 3:
+        out += bitmap(EMBLEM, cx - 5 * 2 // 2 * 2 + 1, sy + 5 * PX, 2, light)
 
+    # torch flame on the rim (S and up), two frames swapping
+    if idx >= 3:
+        fx = cx - 3 * PX
+        fy = sy - 6 * PX
+        for f, frame in enumerate(FLAME):
+            out.append(f'<g class="fl{f}">' + "".join(
+                sprite(frame, fx, fy, PX, FLAME_COLORS)) + "</g>")
+
+    # sparkles (SSS)
     if rank == "SSS":
-        for i, (gx, gy) in enumerate(SPARKLES):
+        for i, (gx, gy) in enumerate([(-2, 1), (21, 0), (-1, 12), (22, 13)]):
             px_, py_ = sx + gx * PX, sy + gy * PX
             out.append(f'<g class="tw" style="animation-delay:{i * 0.4}s">'
                        + rect(px_ + PX, py_, PX, PX * 3, "#ffffff")
                        + rect(px_, py_ + PX, PX * 3, PX, "#ffffff") + "</g>")
 
     # title, value
+    ty = cup_bottom + 22
     title = titles[idx] if not locked else "LOCKED"
-    out += text_center(title, cx, 140, 2, TEXT if not locked else MUTED, OUTLINE)
+    out += text_center(title, cx, ty, 2, TEXT if not locked else MUTED, OUTLINE)
 
     if idx + 1 < len(thresholds):
         goal = thresholds[idx + 1]
         prev = thresholds[idx] if not locked else 0
         frac = (value - prev) / (goal - prev)
-        label = f"{value} / {goal}"
-        nxt = RANKS[idx + 1]
+        label, tag = f"{value} / {goal}", f"NEXT {RANKS[idx + 1]}"
     else:
-        frac, label, nxt = 1.0, f"{value}", "MAX"
-    out += text(label, 18, 166, 2, main if not locked else DIM)
-    tag = f"NEXT {nxt}" if nxt != "MAX" else "MAX"
-    out += text(tag, CARD_W - 18 - text_width(tag, 1) * 1, 172, 1, DIM)
+        frac, label, tag = 1.0, f"{value}", "MAX"
+    out += text(label, 18, ty + 24, 2, main if not locked else DIM)
+    out += text(tag, CARD_W - 18 - text_width(tag, 1), ty + 30, 1, DIM)
 
     # segmented progress bar with a highlight row
     segs, seg_w, gap = 20, 8, 2
     bwid = segs * (seg_w + gap) - gap
     bx = cx - bwid // 2
+    by = ty + 46
     filled = int(max(0.0, min(1.0, frac)) * segs)
     for i in range(segs):
         sxx = bx + i * (seg_w + gap)
         if i < filled:
-            out.append(rect(sxx, 188, seg_w, 10, main))
-            out.append(rect(sxx, 188, seg_w, 2, light))
-            out.append(rect(sxx, 196, seg_w, 2, shade))
+            out.append(rect(sxx, by, seg_w, 10, main))
+            out.append(rect(sxx, by, seg_w, 2, light))
+            out.append(rect(sxx, by + 8, seg_w, 2, shade))
         else:
-            out.append(rect(sxx, 188, seg_w, 10, BAR_BG))
+            out.append(rect(sxx, by, seg_w, 10, BAR_BG))
 
     out.append("</g>")
     return out
@@ -376,7 +412,13 @@ def render(stats):
         ".tw{animation:tw 1.6s steps(2,end) infinite}"
         "@keyframes tw{0%{opacity:1}100%{opacity:0}}"
         ".pulse{animation:pulse 2.4s steps(3,end) infinite alternate}"
-        "@keyframes pulse{0%{opacity:.08}100%{opacity:.22}}"
+        "@keyframes pulse{0%{opacity:.08}100%{opacity:.2}}"
+        ".fl0{animation:fl .5s steps(1,end) infinite}"
+        ".fl1{animation:fl .5s steps(1,end) infinite -.25s}"
+        "@keyframes fl{0%{opacity:1}50%{opacity:0}}"
+        ".fall{animation:fall 3s steps(15,end) infinite}"
+        "@keyframes fall{0%{transform:translateY(-30px);opacity:0}"
+        "10%{opacity:1}100%{transform:translateY(60px);opacity:0}}"
         "</style>",
     ]
     for i, (name, key, thresholds, titles) in enumerate(CATEGORIES):
