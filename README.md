@@ -17,7 +17,7 @@
   <tr>
     <td width="62%">
       <p><strong>Backend Developer</strong> · TypeScript at Carajás Home Center</p>
-      <p>I'm based in Maceió, Brazil, and focused on <strong>backend systems that keep real operations running</strong>: integration services, scheduled data pipelines and APIs in <strong>TypeScript</strong>, with working experience in <strong>Java</strong> and <strong>Python</strong>, and front-ends in <strong>React</strong> and <strong>Flutter</strong>.</p>
+      <p>I'm based in Maceió, Brazil, and focused on <strong>backend systems that keep real operations running</strong>: integration services, scheduled data pipelines and APIs in <strong>TypeScript</strong>, with working experience in <strong>Java</strong> and <strong>Python</strong>.</p>
       <p>I treat <strong>AI as part of the engineering toolchain</strong>: I work daily with <strong>Claude Code</strong>, build custom agents and skills for my own workflow, and keep the same bar for every change, whoever wrote it: reviewed, tested and understood.</p>
     </td>
     <td align="center" width="38%">
