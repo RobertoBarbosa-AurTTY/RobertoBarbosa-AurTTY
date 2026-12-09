@@ -17,6 +17,8 @@ from mathutils import Vector
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT = argv[0] if argv else "/tmp/esp32.png"
 SAMPLES = int(argv[1]) if len(argv) > 1 else 256
+FRAMES = int(argv[2]) if len(argv) > 2 else 0       # >0: turntable, OUT is a frame prefix
+PERCENT = int(argv[3]) if len(argv) > 3 else 100    # resolution percentage
 RES = (1600, 1200)
 
 # Board geometry (mm).
@@ -263,7 +265,7 @@ def lights_camera(ztop):
     scene.cycles.device = "CPU"
     scene.render.film_transparent = True
     scene.render.resolution_x, scene.render.resolution_y = RES
-    scene.render.resolution_percentage = 100
+    scene.render.resolution_percentage = PERCENT
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGBA"
     scene.view_settings.view_transform = "AgX"
@@ -271,7 +273,32 @@ def lights_camera(ztop):
     scene.render.filepath = OUT
 
 
+def turntable(frames):
+    """Parent the board to an empty at its centre and spin it once."""
+    scene = bpy.context.scene
+    bpy.ops.object.empty_add(location=(0, 0, 0))
+    pivot = bpy.context.object
+    for o in scene.objects:
+        if o is pivot or o.type in {"CAMERA", "LIGHT"} or o.is_shadow_catcher:
+            continue
+        if o.parent is None:
+            o.parent = pivot
+    scene.frame_start, scene.frame_end = 1, frames
+    # One key per frame: a constant-speed spin that loops without a repeated
+    # frame, and no dependence on the action/F-curve API.
+    for f in range(1, frames + 1):
+        pivot.rotation_euler = (0, 0, 2 * math.pi * (f - 1) / frames)
+        pivot.keyframe_insert("rotation_euler", index=2, frame=f)
+    return pivot
+
+
 reset()
-lights_camera(build())
-bpy.ops.render.render(write_still=True)
+ztop = build()
+lights_camera(ztop)
+if FRAMES:
+    turntable(FRAMES)
+    bpy.context.scene.render.filepath = OUT
+    bpy.ops.render.render(animation=True)
+else:
+    bpy.ops.render.render(write_still=True)
 print("wrote", OUT)

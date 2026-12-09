@@ -15,13 +15,14 @@
     <td colspan="2"><h3>Hey there! I'm Roberto 👋</h3></td>
   </tr>
   <tr>
-    <td width="68%">
+    <td width="62%">
       <p><strong>Full-Stack Developer &amp; AI-Assisted Engineering</strong> · Backend TypeScript at Carajás Home Center</p>
       <p>I'm based in Maceió, Brazil, and focused on <strong>backend systems that keep real operations running</strong>: integration services, scheduled data pipelines and APIs in <strong>TypeScript</strong>, with working experience in <strong>Java</strong> and <strong>Python</strong>, and front-ends in <strong>React</strong> and <strong>Flutter</strong>.</p>
       <p>I treat <strong>AI as part of the engineering toolchain</strong>: I work daily with <strong>Claude Code</strong>, build custom agents and skills for my own workflow, and keep the same bar for every change, whoever wrote it: reviewed, tested and understood.</p>
     </td>
-    <td align="center" width="32%">
-      <img src="assets/esp32.png" alt="ESP32 dev board, rendered in Blender" width="300"/>
+    <td align="center" width="38%">
+      <img src="assets/frank.png" alt="Marble angel statue, rendered in Blender" width="360"/>
+      <br/><sub><a href="https://sketchfab.com/3d-models/frank-0eb1f1757349489eab05a0f03cff5b46">"Frank"</a> by <a href="https://sketchfab.com/misterdevious">misterdevious</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, rendered in Blender</sub>
     </td>
   </tr>
 </table>
