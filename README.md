@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Cosmic banner" width="100%"/>
+  <img src="assets/banner.png" alt="Roberto Barbosa, Backend Developer, in gold on dark marble" width="100%"/>
 </p>
 
 <table align="center">
