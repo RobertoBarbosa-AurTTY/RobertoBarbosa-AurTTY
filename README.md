@@ -12,7 +12,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><h3>Backend systems that keep real operations running.</h3></td>
+    <td colspan="2"><h3>Backend engineering, amplified by AI.</h3></td>
   </tr>
   <tr>
     <td width="62%">
