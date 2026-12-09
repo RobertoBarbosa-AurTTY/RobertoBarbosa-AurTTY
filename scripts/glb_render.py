@@ -1,6 +1,10 @@
 """Render an imported .glb model on a transparent background (Cycles).
 
-    blender -b --factory-startup -P scripts/glb_render.py -- model.glb out.png [samples] [percent] [yaw_deg] [frames]
+    blender -b --factory-startup -P scripts/glb_render.py -- model.glb out.png [samples] [percent] [yaw_deg] [frames] [colors] [exposure]
+
+colors repaints materials whose name starts with a prefix, e.g.
+"Terracotta=#D97757,Black_eye=#141414" (empty string: keep the model's).
+exposure is in stops (default 0); darker materials than marble need less light.
 
 With frames > 0 the model spins once around its vertical axis and out.png
 is a frame prefix (out.png0001.png ...); pack them with esp32_spin.py.
@@ -21,11 +25,27 @@ SAMPLES = int(argv[2]) if len(argv) > 2 else 256
 PERCENT = int(argv[3]) if len(argv) > 3 else 100
 YAW = math.radians(float(argv[4])) if len(argv) > 4 else math.radians(-30)
 FRAMES = int(argv[5]) if len(argv) > 5 else 0
+COLORS = dict(c.split("=") for c in argv[6].split(",")) if len(argv) > 6 and argv[6] else {}
+EXPOSURE = float(argv[7]) if len(argv) > 7 else 0.0
 RES = (1200, 1200)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=MODEL)
 scene = bpy.context.scene
+
+
+def srgb_to_linear(c):
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+for m in bpy.data.materials:
+    for prefix, hexcol in COLORS.items():
+        if m.name.startswith(prefix) and m.use_nodes:
+            rgb = [srgb_to_linear(int(hexcol.lstrip("#")[i:i + 2], 16) / 255) for i in (0, 2, 4)]
+            b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+            for link in list(b.inputs["Base Color"].links):
+                m.node_tree.links.remove(link)
+            b.inputs["Base Color"].default_value = (*rgb, 1)
 
 meshes = [o for o in scene.objects if o.type == "MESH"]
 roots = [o for o in scene.objects if o.parent is None]
@@ -97,6 +117,7 @@ scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"
 scene.view_settings.view_transform = "AgX"
 scene.view_settings.look = "AgX - Medium High Contrast"
+scene.view_settings.exposure = EXPOSURE
 scene.render.filepath = OUT
 if FRAMES:
     scene.frame_start, scene.frame_end = 1, FRAMES
