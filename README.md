@@ -16,7 +16,7 @@
   </tr>
   <tr>
     <td width="62%">
-      <p><strong>Full-Stack Developer &amp; AI-Assisted Engineering</strong> · Backend TypeScript at Carajás Home Center</p>
+      <p><strong>Backend Developer</strong> · TypeScript at Carajás Home Center</p>
       <p>I'm based in Maceió, Brazil, and focused on <strong>backend systems that keep real operations running</strong>: integration services, scheduled data pipelines and APIs in <strong>TypeScript</strong>, with working experience in <strong>Java</strong> and <strong>Python</strong>, and front-ends in <strong>React</strong> and <strong>Flutter</strong>.</p>
       <p>I treat <strong>AI as part of the engineering toolchain</strong>: I work daily with <strong>Claude Code</strong>, build custom agents and skills for my own workflow, and keep the same bar for every change, whoever wrote it: reviewed, tested and understood.</p>
     </td>
@@ -27,7 +27,7 @@
 </table>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,java,py,dart,nodejs,bun,express,react,flutter,mysql,redis,aws,docker,grafana,linux,git&perline=16" alt="Tech stack"/>
+  <img src="https://skillicons.dev/icons?i=ts,java,py,dart,nodejs,bun,express,nextjs,react,flutter,mysql,postgres,redis,aws,docker,grafana,linux,git&perline=18" alt="Tech stack"/>
 </p>
 
 ---
@@ -63,20 +63,13 @@
 
 ---
 
-### Open Source
-
-| Project | Contribution |
-|:--|:--|
-| [gh0stzk/dotfiles](https://github.com/gh0stzk/dotfiles) · 4.7k★ | [#638](https://github.com/gh0stzk/dotfiles/pull/638): fixed memory and filesystem modules ignoring `click-left` in the emilia bar and added `OpenApps` actions following the project's existing conventions |
-
----
-
 ### Selected Projects
 
 | Project | Description |
 |:--|:--|
+| [**BuildFlow API**](https://github.com/RobertoBarbosa-AurTTY/erp-buildflow-api-rest) | REST API behind BuildFlow: MVC with file-based routing, zod-validated requests and responses, OpenAPI 3.1 / Swagger generated from the same schemas, JWT roles and integration tests on a separate database. [Live Swagger](https://buildflow-api-6xt4.onrender.com/docs). <br/><sub>TypeScript · Node.js · Express 5 · PostgreSQL · zod · Docker</sub> |
+| [**BuildFlow ERP**](https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs) | ERP for building-material stores: full-screen POS, inventory with warehouse addressing, NF-e XML import, payables/receivables, cash flow and an AI assistant. CI on GitHub Actions. <br/><sub>TypeScript · Next.js · React · Netlify</sub> |
 | [**PhoenixOS-WSL**](https://github.com/RobertoBarbosa-AurTTY/PhoenixOS-WSL) | Arch Linux distribution for WSL2 built for AI-first development: Claude Code / opencode preconfigured, agent memory in Obsidian, and a terminal dashboard that surfaces production errors (Dozzle) and slow endpoints (Grafana). <br/><sub>Bash · Python · Arch Linux</sub> |
-| [**BuildFlow ERP**](https://github.com/RobertoBarbosa-AurTTY/ERP_BuildFlow_Demo) | Serverless ERP running in production for local businesses: inventory with warehouse addressing, POS with atomic stock reservation, NF-e XML import, receivables, cash flow and role-based access. Offline-first PWA with CI and API baseline tests. <br/><sub>Node.js · Netlify Functions · MongoDB Atlas · JWT</sub> |
 | [**freebsd-bspwm**](https://github.com/RobertoBarbosa-AurTTY/freebsd-bspwm-aurtty) | Reproducible FreeBSD 14/15 post-install that turns a clean system into a bspwm workstation for development, networking and security, with databases in jails and rollback-safe updates. <br/><sub>POSIX sh · FreeBSD · GPL-3.0</sub> |
 | [**sofadeck**](https://github.com/RobertoBarbosa-AurTTY/sofadeck) | Control your Linux PC from the couch: the phone becomes its speaker, touchpad, keyboard and gamepad. No app, no cloud, one Python file. <br/><sub>Python · JavaScript · Web Components</sub> |
 | [**bectl-diff**](https://github.com/RobertoBarbosa-AurTTY/bectl-diff) | See what changed between two FreeBSD ZFS boot environments (base system, packages, /etc) and clean up the ones pkg-be-plugin leaves behind. <br/><sub>POSIX sh · FreeBSD · ZFS</sub> |
@@ -103,8 +96,8 @@
 |:--|:--|
 | Languages | TypeScript, Java, Python, Dart |
 | Backend | Node.js, Bun, Express, REST, SOAP, Zod, OpenAPI, Sequelize |
-| Front-end & mobile | React, Flutter |
-| Data & cloud | MySQL, Oracle, Redis, AWS S3, Docker |
+| Front-end & mobile | React, Next.js, Flutter |
+| Data & cloud | MySQL, PostgreSQL, Oracle, Redis, AWS S3, Docker |
 | Observability | Grafana, Dozzle, structured logging, memory profiling |
 | AI tooling | Claude Code, MCP, custom agents and skills |
 
