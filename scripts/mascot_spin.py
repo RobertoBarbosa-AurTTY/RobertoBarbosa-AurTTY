@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Turntable of the pixel mascot: the 16x10 drawing extruded into boxes, spinning on a
-white studio floor with soft shadow, like a Blender product render.
+transparent background with a soft floor shadow, like a Blender product render.
 
 Usage: python scripts/mascot_spin.py assets/mascot.webp [frames=120] [width=490] [height=409]
        python scripts/mascot_spin.py --png frame.png --phase 0.1
@@ -146,7 +146,8 @@ def render(phase, W, H, ss=2, seed=0):
     hit_obj = np.isfinite(t) & (t < tfloor)
     hit_floor = ~hit_obj & np.isfinite(tfloor)
 
-    img = np.ones((d.shape[0], 3))                       # white studio background
+    img = np.zeros((d.shape[0], 3))                      # transparent background
+    alpha = np.zeros(d.shape[0])
 
     # object
     idx = np.where(hit_obj)[0]
@@ -167,8 +168,9 @@ def render(phase, W, H, ss=2, seed=0):
         light = 1.05 * lam * sh + 0.55 * sky * ao + 0.06
         col = alb * light[:, None]
         img[idx] = col
+        alpha[idx] = 1.0
 
-    # floor: white with contact and soft shadows
+    # floor: invisible, only its shadow is kept (black with alpha)
     idx = np.where(hit_floor)[0]
     if idx.size:
         p = om[idx] + dm[idx] * tfloor[idx, None]
@@ -177,14 +179,17 @@ def render(phase, W, H, ss=2, seed=0):
         sh = occluded(po, keym, rng, 12)
         ao = ambient(po, n, rng, 12)
         shade = (0.55 + 0.45 * sh) * (0.35 + 0.65 * ao)
-        img[idx] = 1 - (1 - shade[:, None]) * 0.85
+        alpha[idx] = np.clip((1 - shade) * 0.85, 0, 1)
 
-    img = img.reshape(h, w, 3)
-    img = img.reshape(H, ss, W, ss, 3).mean(axis=(1, 3))
+    # downsample with premultiplied alpha, so the edges don't get a dark or white fringe
+    pre = (img * alpha[:, None]).reshape(H, ss, W, ss, 3).mean(axis=(1, 3))
+    alpha = alpha.reshape(H, ss, W, ss).mean(axis=(1, 3))
+    img = pre / np.maximum(alpha, 1e-6)[..., None]
     # filmic-ish: soft shoulder then sRGB
     img = img / (1 + 0.15 * img) * 1.15
     img = np.clip(img, 0, 1) ** (1 / 2.2)
-    return Image.fromarray((img * 255 + 0.5).astype(np.uint8))
+    rgba = np.concatenate([img, alpha[..., None]], axis=-1)
+    return Image.fromarray((rgba * 255 + 0.5).astype(np.uint8), "RGBA")
 
 
 def _frame(a):
@@ -209,7 +214,7 @@ def main():
             frames.append(f)
             print(f"\r{k + 1}/{n}", end="", file=sys.stderr, flush=True)
     print(file=sys.stderr)
-    frames[0].save(out, save_all=True, append_images=frames[1:], duration=40, loop=0, quality=90, method=4)
+    frames[0].save(out, save_all=True, append_images=frames[1:], duration=40, loop=0, quality=90, alpha_quality=60, method=4)
 
 
 if __name__ == "__main__":
