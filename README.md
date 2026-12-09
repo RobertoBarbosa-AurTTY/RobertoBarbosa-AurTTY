@@ -21,8 +21,7 @@
       <p>I treat <strong>AI as part of the engineering toolchain</strong>: I work daily with <strong>Claude Code</strong>, build custom agents and skills for my own workflow, and keep the same bar for every change, whoever wrote it: reviewed, tested and understood.</p>
     </td>
     <td align="center" width="38%">
-      <img src="assets/frank.png" alt="Marble angel statue, rendered in Blender" width="360"/>
-      <br/><sub><a href="https://sketchfab.com/3d-models/frank-0eb1f1757349489eab05a0f03cff5b46">"Frank"</a> by <a href="https://sketchfab.com/misterdevious">misterdevious</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, rendered in Blender</sub>
+      <img src="assets/frank.webp" alt="Marble angel statue spinning, rendered in Blender" width="360"/>
     </td>
   </tr>
 </table>
@@ -119,4 +118,6 @@
 
 <p align="center">
   <sub>Open to conversations about backend engineering, AI-assisted development and open-source collaboration.</sub>
+  <br/>
+  <sub>Angel model: <a href="https://sketchfab.com/3d-models/frank-0eb1f1757349489eab05a0f03cff5b46">Frank</a> by <a href="https://sketchfab.com/misterdevious">misterdevious</a>, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; rendered as a turntable in Blender.</sub>
 </p>

@@ -1,6 +1,9 @@
 """Render an imported .glb model on a transparent background (Cycles).
 
-    blender -b --factory-startup -P scripts/glb_render.py -- model.glb out.png [samples] [percent] [yaw_deg]
+    blender -b --factory-startup -P scripts/glb_render.py -- model.glb out.png [samples] [percent] [yaw_deg] [frames]
+
+With frames > 0 the model spins once around its vertical axis and out.png
+is a frame prefix (out.png0001.png ...); pack them with esp32_spin.py.
 
 The model is centred, scaled to fit, and lit with a soft three-point studio
 setup; a shadow catcher keeps its contact shadow.
@@ -17,6 +20,7 @@ MODEL, OUT = argv[0], argv[1]
 SAMPLES = int(argv[2]) if len(argv) > 2 else 256
 PERCENT = int(argv[3]) if len(argv) > 3 else 100
 YAW = math.radians(float(argv[4])) if len(argv) > 4 else math.radians(-30)
+FRAMES = int(argv[5]) if len(argv) > 5 else 0
 RES = (1200, 1200)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -46,6 +50,9 @@ pivot.scale = (s, s, s)
 pivot.rotation_euler = (0, 0, YAW)
 height = (hi.z - lo.z) * s
 radius = max(hi.x - lo.x, hi.y - lo.y) * s / 2
+if FRAMES:
+    # Spinning: every corner of the footprint passes the camera.
+    radius = math.hypot(hi.x - lo.x, hi.y - lo.y) * s / 2
 
 bpy.ops.mesh.primitive_plane_add(size=60)
 bpy.context.object.is_shadow_catcher = True
@@ -91,5 +98,12 @@ scene.render.image_settings.color_mode = "RGBA"
 scene.view_settings.view_transform = "AgX"
 scene.view_settings.look = "AgX - Medium High Contrast"
 scene.render.filepath = OUT
-bpy.ops.render.render(write_still=True)
+if FRAMES:
+    scene.frame_start, scene.frame_end = 1, FRAMES
+    for f in range(1, FRAMES + 1):
+        pivot.rotation_euler = (0, 0, YAW + 2 * math.pi * (f - 1) / FRAMES)
+        pivot.keyframe_insert("rotation_euler", index=2, frame=f)
+    bpy.ops.render.render(animation=True)
+else:
+    bpy.ops.render.render(write_still=True)
 print("wrote", OUT)
