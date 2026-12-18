@@ -43,6 +43,7 @@
         <img src="https://raw.githubusercontent.com/RobertoBarbosa-AurTTY/phoenix-a/main/docs/screenshots/01-permissao.png" alt="Claude asks before editing; the diff is in its bubble" width="100%"/>
       </a>
       <ul>
+        <li>DeepClaude orchestration: Claude decides and reviews, cheap work goes to DeepSeek, and it asks before changing your folder</li>
         <li>Inline code editing inside the bubble, with undo of a turn</li>
         <li>Logs panel with clickable stack traces and code locations</li>
         <li>LGPD filter: secrets and personal data masked before anything is sent</li>
