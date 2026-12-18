@@ -18,7 +18,7 @@
     <td width="62%">
       <p><strong>Backend Developer</strong> · TypeScript at Carajás Home Center</p>
       <p>Based in Maceió, Brazil, I build <strong>integration services, scheduled data pipelines and APIs</strong> in <strong>TypeScript</strong>, with working experience in <strong>Java</strong> and <strong>Python</strong>.</p>
-      <p>I treat <strong>AI as part of the engineering toolchain</strong>: I work daily with <strong>Claude Code</strong>, build custom agents and skills for my own workflow, and keep the same bar for every change, whoever wrote it: reviewed, tested and understood.</p>
+      <p>I treat <strong>AI as part of the engineering toolchain</strong>: besides working daily with <strong>Claude Code</strong>, I build the tooling around it, <strong>Phoenix A</strong> (terminal chat UI) and <strong>PhoenixOS-WSL</strong> (AI-first WSL distro), and keep the same bar for every change, whoever wrote it: reviewed, tested and understood.</p>
     </td>
     <td align="center" width="38%">
       <img src="assets/mascot.webp" alt="Orange pixel mascot extruded into 3D voxels, spinning" width="360"/>
@@ -29,6 +29,38 @@
 <p align="center">
   <img src="https://skillicons.dev/icons?i=ts,java,py,dart,nodejs,bun,express,nextjs,react,flutter,mysql,postgres,redis,aws,docker,grafana,linux,git&perline=18" alt="Tech stack"/>
 </p>
+
+---
+
+### Featured: my AI + WSL stack
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/RobertoBarbosa-AurTTY/phoenix-a">Phoenix A</a></h4>
+      <p>A terminal chat UI for Claude Code, made for day-to-day backend work.</p>
+      <a href="https://github.com/RobertoBarbosa-AurTTY/phoenix-a">
+        <img src="https://raw.githubusercontent.com/RobertoBarbosa-AurTTY/phoenix-a/main/docs/screenshots/01-permissao.png" alt="Claude asks before editing; the diff is in its bubble" width="100%"/>
+      </a>
+      <ul>
+        <li>Inline code editing inside the bubble, with undo of a turn</li>
+        <li>Logs panel with clickable stack traces and code locations</li>
+        <li>LGPD filter: secrets and personal data masked before anything is sent</li>
+      </ul>
+      <sub>TypeScript · Bun · Ink</sub>
+    </td>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/RobertoBarbosa-AurTTY/PhoenixOS-WSL">PhoenixOS-WSL</a></h4>
+      <p>Arch Linux for WSL2, built for AI-first development.</p>
+      <ul>
+        <li>Claude Code / opencode preconfigured</li>
+        <li>Agent memory in Obsidian</li>
+        <li>Terminal dashboard that surfaces production errors (Dozzle) and slow endpoints (Grafana)</li>
+      </ul>
+      <sub>Bash · Python · Arch Linux</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -56,6 +88,8 @@
 
 ### AI-Assisted Engineering
 
+WSL is the base, Phoenix is the interface, and Obsidian memory plus MCP integrations sit between them.
+
 - **Claude Code** for planning, refactoring, code review and production debugging
 - **Custom agents, skills and slash commands**: log triage that groups production errors and separates real bugs from noise; commit messages generated from the diff
 - **Persistent agent memory** (session logs, handoffs, project maps) so context carries across sessions
@@ -69,7 +103,6 @@
 |:--|:--|
 | [**BuildFlow API**](https://github.com/RobertoBarbosa-AurTTY/erp-buildflow-api-rest) | REST API behind BuildFlow: MVC with file-based routing, zod-validated requests and responses, OpenAPI 3.1 / Swagger generated from the same schemas, JWT roles and integration tests on a separate database. [Live Swagger](https://buildflow-api-6xt4.onrender.com/docs). <br/><sub>TypeScript · Node.js · Express 5 · PostgreSQL · zod · Docker</sub> |
 | [**BuildFlow ERP**](https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs) | ERP for building-material stores: full-screen POS, inventory with warehouse addressing, NF-e XML import, payables/receivables, cash flow and an AI assistant. CI on GitHub Actions. <br/><sub>TypeScript · Next.js · React · Netlify</sub> |
-| [**PhoenixOS-WSL**](https://github.com/RobertoBarbosa-AurTTY/PhoenixOS-WSL) | Arch Linux distribution for WSL2 built for AI-first development: Claude Code / opencode preconfigured, agent memory in Obsidian, and a terminal dashboard that surfaces production errors (Dozzle) and slow endpoints (Grafana). <br/><sub>Bash · Python · Arch Linux</sub> |
 | [**freebsd-bspwm**](https://github.com/RobertoBarbosa-AurTTY/freebsd-bspwm-aurtty) | Reproducible FreeBSD 14/15 post-install that turns a clean system into a bspwm workstation for development, networking and security, with databases in jails and rollback-safe updates. <br/><sub>POSIX sh · FreeBSD · GPL-3.0</sub> |
 | [**sofadeck**](https://github.com/RobertoBarbosa-AurTTY/sofadeck) | Control your Linux PC from the couch: the phone becomes its speaker, touchpad, keyboard and gamepad. No app, no cloud, one Python file. <br/><sub>Python · JavaScript · Web Components</sub> |
 | [**bectl-diff**](https://github.com/RobertoBarbosa-AurTTY/bectl-diff) | See what changed between two FreeBSD ZFS boot environments (base system, packages, /etc) and clean up the ones pkg-be-plugin leaves behind. <br/><sub>POSIX sh · FreeBSD · ZFS</sub> |
