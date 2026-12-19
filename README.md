@@ -40,13 +40,13 @@
       <h4><a href="https://github.com/RobertoBarbosa-AurTTY/phoenix-a">Phoenix A</a></h4>
       <p>A terminal chat UI for Claude Code, made for day-to-day backend work.</p>
       <a href="https://github.com/RobertoBarbosa-AurTTY/phoenix-a">
-        <img src="https://raw.githubusercontent.com/RobertoBarbosa-AurTTY/phoenix-a/main/docs/screenshots/01-permissao.png" alt="Claude asks before editing; the diff is in its bubble" width="100%"/>
+        <img src="https://raw.githubusercontent.com/RobertoBarbosa-AurTTY/phoenix-a/main/docs/screenshots/08-boas-vindas.png" alt="Phoenix A welcome screen with Lume, the pixel-art anglerfish mascot" width="100%"/>
       </a>
       <ul>
-        <li>DeepClaude orchestration: Claude decides and reviews, cheap work goes to DeepSeek, and it asks before changing your folder</li>
+        <li>DeepClaude economy mode: plain Claude until 70% of the weekly plan, then Claude decides and reviews while DeepSeek does the cheap work</li>
+        <li>One backend per tab: Claude, Grok, paid DeepSeek or a free DeepSeek pool of 400 requests a day</li>
         <li>Inline code editing inside the bubble, with undo of a turn</li>
-        <li>Logs panel with clickable stack traces and code locations</li>
-        <li>LGPD filter: secrets and personal data masked before anything is sent</li>
+        <li>Logs panel with clickable stack traces; LGPD filter that masks secrets and personal data before sending</li>
       </ul>
       <sub>TypeScript · Bun · Ink</sub>
     </td>
@@ -95,6 +95,7 @@ WSL is the base, Phoenix is the interface, and Obsidian memory plus MCP integrat
 - **Custom agents, skills and slash commands**: log triage that groups production errors and separates real bugs from noise; commit messages generated from the diff
 - **Persistent agent memory** (session logs, handoffs, project maps) so context carries across sessions
 - **MCP and tool integrations** connecting agents to logs (Dozzle), metrics (Grafana) and the codebase
+- **Multi-model routing on a budget**: Claude for decisions and review, DeepSeek for summaries, extraction and well-scoped patches tested in a git worktree, switched on by plan usage
 
 ---
 
@@ -106,6 +107,7 @@ WSL is the base, Phoenix is the interface, and Obsidian memory plus MCP integrat
 | [**BuildFlow ERP**](https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs) | ERP for building-material stores: full-screen POS, inventory with warehouse addressing, NF-e XML import, payables/receivables, cash flow and an AI assistant. CI on GitHub Actions. <br/><sub>TypeScript · Next.js · React · Netlify</sub> |
 | [**freebsd-bspwm**](https://github.com/RobertoBarbosa-AurTTY/freebsd-bspwm-aurtty) | Reproducible FreeBSD 14/15 post-install that turns a clean system into a bspwm workstation for development, networking and security, with databases in jails and rollback-safe updates. <br/><sub>POSIX sh · FreeBSD · GPL-3.0</sub> |
 | [**sofadeck**](https://github.com/RobertoBarbosa-AurTTY/sofadeck) | Control your Linux PC from the couch: the phone becomes its speaker, touchpad, keyboard and gamepad. No app, no cloud, one Python file. <br/><sub>Python · JavaScript · Web Components</sub> |
+| [**pixel-trophies**](https://github.com/RobertoBarbosa-AurTTY/pixel-trophies) | Dark pixel-art trophies for a GitHub profile README, ranks C to SSS: one dependency-free Python file that draws pure SVG in your own GitHub Action (the ones below). <br/><sub>Python · SVG · GitHub Actions</sub> |
 | [**bectl-diff**](https://github.com/RobertoBarbosa-AurTTY/bectl-diff) | See what changed between two FreeBSD ZFS boot environments (base system, packages, /etc) and clean up the ones pkg-be-plugin leaves behind. <br/><sub>POSIX sh · FreeBSD · ZFS</sub> |
 
 ---
@@ -120,7 +122,7 @@ WSL is the base, Phoenix is the interface, and Obsidian memory plus MCP integrat
   <img src="assets/streak.svg" alt="GitHub streak"/>
 </p>
 
-<p align="center"><sub>Pixel-art trophies drawn by <a href="scripts/pixel_trophies.py">my own script</a>, refreshed daily by a GitHub Action.</sub></p>
+<p align="center"><sub>Pixel-art trophies drawn by my own <a href="https://github.com/RobertoBarbosa-AurTTY/pixel-trophies">pixel-trophies</a>, refreshed daily by a GitHub Action.</sub></p>
 
 ---
 
@@ -133,7 +135,7 @@ WSL is the base, Phoenix is the interface, and Obsidian memory plus MCP integrat
 | Front-end & mobile | React, Next.js, Flutter |
 | Data & cloud | MySQL, PostgreSQL, Oracle, Redis, AWS S3, Docker |
 | Observability | Grafana, Dozzle, structured logging, memory profiling |
-| AI tooling | Claude Code, MCP, custom agents and skills |
+| AI tooling | Claude Code, MCP, custom agents and skills, multi-model routing (Claude, DeepSeek, Grok) |
 
 ---
 
