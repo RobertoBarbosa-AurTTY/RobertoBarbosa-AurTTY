@@ -18,7 +18,7 @@
     <td width="62%">
       <p><strong>Backend Developer</strong> · TypeScript at Carajás Home Center</p>
       <p>Based in Maceió, Brazil, I build <strong>integration services, scheduled data pipelines and APIs</strong> in <strong>TypeScript</strong>, with working experience in <strong>Java</strong> and <strong>Python</strong>.</p>
-      <p>I treat <strong>AI as part of the engineering toolchain</strong>: besides working daily with <strong>Claude Code</strong>, I build the tooling around it, <strong>Phoenix A</strong> (terminal chat UI) and <strong>PhoenixOS-WSL</strong> (AI-first WSL distro), and keep the same bar for every change, whoever wrote it: reviewed, tested and understood.</p>
+      <p>I treat <strong>AI as part of the engineering toolchain</strong>: besides working daily with <strong>Claude Code</strong>, I build the tooling around it, <strong>Phoenix A</strong> (vibe coding platform) and <strong>PhoenixOS-WSL</strong> (AI-first WSL distro), and keep the same bar for every change, whoever wrote it: reviewed, tested and understood.</p>
     </td>
     <td align="center" width="38%">
       <img src="assets/mascot.webp" alt="Orange pixel mascot extruded into 3D voxels, spinning" width="360"/>
@@ -37,18 +37,18 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h4><a href="https://github.com/RobertoBarbosa-AurTTY/phoenix-a">Phoenix A</a></h4>
-      <p>A terminal chat UI for Claude Code, made for day-to-day backend work.</p>
-      <a href="https://github.com/RobertoBarbosa-AurTTY/phoenix-a">
-        <img src="https://raw.githubusercontent.com/RobertoBarbosa-AurTTY/phoenix-a/main/docs/screenshots/08-boas-vindas.png" alt="Phoenix A welcome screen with Lume, the pixel-art anglerfish mascot" width="100%"/>
-      </a>
+      <h4><a href="https://github.com/RobertoBarbosa-AurTTY/phx">Phoenix A (phx)</a></h4>
+      <p>A platform for vibe coding, in a desktop window and in the terminal, over one engine in Rust.</p>
+      <p align="center">
+        <a href="https://github.com/RobertoBarbosa-AurTTY/phx"><img src="https://raw.githubusercontent.com/RobertoBarbosa-AurTTY/phx/main/apps/desktop/icons/icon.png" alt="Phoenix A icon, an anglerfish with a glowing lure" width="160"/></a>
+      </p>
       <ul>
-        <li>DeepClaude economy mode: plain Claude until 70% of the weekly plan, then Claude decides and reviews while DeepSeek does the cheap work</li>
-        <li>One backend per tab: Claude, Grok, paid DeepSeek or a free DeepSeek pool of 400 requests a day</li>
-        <li>Inline code editing inside the bubble, with undo of a turn</li>
-        <li>Logs panel with clickable stack traces; LGPD filter that masks secrets and personal data before sending</li>
+        <li>Architecture and Studio: draw the parts of the project and its screens, and the agents build from them</li>
+        <li>AgentOps: who works on each request, on which model and at what cost</li>
+        <li>CodeGraph: what a change in the code may reach</li>
+        <li>CodeTrust: checks an agent's work by what ran, not by what it says</li>
       </ul>
-      <sub>TypeScript · Bun · Ink</sub>
+      <sub>Rust · TypeScript · Tauri</sub>
     </td>
     <td width="50%" valign="top">
       <h4><a href="https://github.com/RobertoBarbosa-AurTTY/PhoenixOS-WSL">PhoenixOS-WSL</a></h4>
