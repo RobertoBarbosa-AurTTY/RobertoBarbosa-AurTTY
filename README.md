@@ -12,13 +12,14 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><h3>Backend engineering, amplified with AI.</h3></td>
+    <td colspan="2"><h3>Backend and systems integration, with AI-assisted software engineering.</h3></td>
   </tr>
   <tr>
     <td width="62%">
-      <p><strong>Backend Developer</strong> · TypeScript at Carajás Home Center</p>
-      <p>Based in Maceió, Brazil, I build <strong>integration services, scheduled data pipelines and APIs</strong> in <strong>TypeScript</strong>, with working experience in <strong>Java</strong> and <strong>Python</strong>.</p>
-      <p>I treat <strong>AI as part of the engineering toolchain</strong>: besides working daily with <strong>Claude Code</strong>, I build the tooling around it, <strong>Phoenix A</strong> (vibe coding platform) and <strong>PhoenixOS-WSL</strong> (AI-first WSL distro), and keep the same bar for every change, whoever wrote it: reviewed, tested and understood.</p>
+      <p><strong>Systems Analyst</strong> · Backend at Carajás Home Center</p>
+      <p>Based in Maceió, Brazil, I work on the company's <strong>integration hub</strong>: <strong>REST APIs and scheduled jobs</strong> in <strong>TypeScript</strong>, over <strong>MySQL</strong> and <strong>Oracle</strong>, connecting <strong>Protheus (ADVPL)</strong>, <strong>AnyMarket</strong>, <strong>SEFAZ</strong>, <strong>TomTicket</strong> and data cubes.</p>
+      <p>I specialize in the <strong>JavaScript ecosystem</strong>, for <strong>web and mobile</strong>, and study <strong>Computer Science</strong> at Unicesumar.</p>
+      <p>I build applications with <strong>AI-assisted software engineering</strong>, and keep the same bar for every change, whoever wrote it: reviewed, tested and understood.</p>
     </td>
     <td align="center" width="38%">
       <img src="assets/mascot.webp" alt="Orange pixel mascot extruded into 3D voxels, spinning" width="360"/>
@@ -75,14 +76,15 @@
 
 ### Experience
 
-**Backend Developer — [Carajás Home Center](https://www.carajas.com.br/)** · *Current*
+**Systems Analyst, Backend — [Carajás Home Center](https://www.carajas.com.br/)** · *Current*
 <br/><sub>Home-improvement retailer, Northeast Brazil · TypeScript, Node.js, Bun, MySQL, Oracle, Redis, AWS S3</sub>
 
-- Build and maintain the integration layer between the company's ERP, e-commerce and logistics systems
+- Build and maintain the integration hub between **Protheus** (TOTVS ERP, ADVPL), e-commerce and logistics systems
 - Develop marketplace integrations with **VTEX** and **AnyMarket** for orders, catalog and product images
 - Automate fiscal document workflows with **SEFAZ** (NF-e / DF-e retrieval and reprocessing, XML signing, SOAP)
 - Run scheduled jobs and batch pipelines with overlap protection, retries and structured logging persisted to the database
-- Improve production reliability: call-site error handling, memory profiling of long-running processes and monitoring/ticketing integrations
+- Improve production reliability: call-site error handling, memory profiling of long-running processes and monitoring
+- Integrate support tickets through **TomTicket** and feed data cubes for analysis
 - Expose validated, documented REST APIs (Zod, OpenAPI/Swagger)
 
 **Founder & Developer — BuildFlow System** · *Independent*
@@ -137,8 +139,9 @@ WSL is the base, Phoenix is the interface, and Obsidian memory plus MCP integrat
 
 | Area | Technologies |
 |:--|:--|
-| Languages | TypeScript, Java, Python, Dart |
-| Backend | Node.js, Bun, Express, REST, SOAP, Zod, OpenAPI, Sequelize |
+| Languages | TypeScript, JavaScript, Java, Python, Dart |
+| Backend | Node.js, Bun, Express, REST, SOAP, scheduled jobs, Zod, OpenAPI, Sequelize |
+| Integrations | Protheus / ADVPL, AnyMarket, VTEX, SEFAZ (NF-e / DF-e), TomTicket |
 | Front-end & mobile | React, Next.js, Flutter |
 | Data & cloud | MySQL, PostgreSQL, Oracle, Redis, AWS S3, Docker |
 | Observability | Grafana, Dozzle, structured logging, memory profiling |
@@ -148,7 +151,7 @@ WSL is the base, Phoenix is the interface, and Obsidian memory plus MCP integrat
 
 ### Education
 
-**B.Sc. in Software Engineering** · *In progress*
+**B.Sc. in Computer Science — Unicesumar** · *In progress*
 
 ---
 
