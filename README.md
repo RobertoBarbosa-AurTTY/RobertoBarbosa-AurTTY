@@ -22,7 +22,7 @@
       <p>I build applications with <strong>AI-assisted software engineering</strong>, mostly with <strong>Claude Code</strong>, <strong>DeepSeek</strong> and <strong>Codex</strong>, and keep the same bar for every change, whoever wrote it: reviewed, tested and understood.</p>
     </td>
     <td align="center" width="38%">
-      <img src="assets/mascot.webp" alt="Orange pixel mascot extruded into 3D voxels, spinning" width="360"/>
+      <img src="assets/deepclaude.webp" alt="Orange pixel mascot riding a saddled blue whale that swims through the air" width="360"/>
     </td>
   </tr>
 </table>
