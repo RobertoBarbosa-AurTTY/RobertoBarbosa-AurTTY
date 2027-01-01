@@ -19,7 +19,7 @@
       <p><strong>Systems Analyst</strong> · Backend at Carajás Home Center</p>
       <p>Based in Maceió, Brazil, I work on the company's <strong>integration hub</strong>: <strong>REST APIs and scheduled jobs</strong> in <strong>TypeScript</strong>, over <strong>MySQL</strong> and <strong>Oracle</strong>, connecting <strong>Protheus (ADVPL)</strong>, <strong>AnyMarket</strong>, <strong>SEFAZ</strong>, <strong>TomTicket</strong> and data cubes.</p>
       <p>I specialize in the <strong>JavaScript ecosystem</strong>, for <strong>web and mobile</strong>, and study <strong>Computer Science</strong> at Unicesumar.</p>
-      <p>I build applications with <strong>AI-assisted software engineering</strong>, and keep the same bar for every change, whoever wrote it: reviewed, tested and understood.</p>
+      <p>I build applications with <strong>AI-assisted software engineering</strong>, mostly with <strong>Claude Code</strong>, <strong>DeepSeek</strong> and <strong>Codex</strong>, and keep the same bar for every change, whoever wrote it: reviewed, tested and understood.</p>
     </td>
     <td align="center" width="38%">
       <img src="assets/mascot.webp" alt="Orange pixel mascot extruded into 3D voxels, spinning" width="360"/>
@@ -102,10 +102,11 @@
 WSL is the base, Phoenix is the interface, and Obsidian memory plus MCP integrations sit between them.
 
 - **Claude Code** for planning, refactoring, code review and production debugging
+- **Codex** alongside Claude Code in day-to-day development
 - **Custom agents, skills and slash commands**: log triage that groups production errors and separates real bugs from noise; commit messages generated from the diff
 - **Persistent agent memory** (session logs, handoffs, project maps) so context carries across sessions
 - **MCP and tool integrations** connecting agents to logs (Dozzle), metrics (Grafana) and the codebase
-- **Multi-model routing on a budget**: Claude for decisions and review, DeepSeek for summaries, extraction and well-scoped patches tested in a git worktree, switched on by plan usage
+- **DeepClaude**, my cost-saving combination: Claude decides and reviews, DeepSeek takes the cheaper work, such as summaries, extraction and well-scoped patches tested in a git worktree, switched on by plan usage
 
 ---
 
@@ -145,7 +146,7 @@ WSL is the base, Phoenix is the interface, and Obsidian memory plus MCP integrat
 | Front-end & mobile | React, Next.js, Flutter |
 | Data & cloud | MySQL, PostgreSQL, Oracle, Redis, AWS S3, Docker |
 | Observability | Grafana, Dozzle, structured logging, memory profiling |
-| AI tooling | Claude Code, MCP, custom agents and skills, multi-model routing (Claude, DeepSeek, Grok) |
+| AI tooling | Claude Code, Codex, DeepSeek, Grok, MCP, custom agents and skills, multi-model routing |
 
 ---
 
