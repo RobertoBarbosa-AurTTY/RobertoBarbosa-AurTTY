@@ -21,7 +21,7 @@ W = 16.0
 H = W * RES[1] / RES[0]
 
 NAME = "ROBERTO BARBOSA"
-ROLE = "BACKEND  DEVELOPER"
+ROLE = "SYSTEMS  ANALYST  ·  BACKEND"
 FONT_NAME = "/usr/share/fonts/noto/NotoSerif-Medium.ttf"
 FONT_ROLE = "/usr/share/fonts/noto/NotoSerif-Light.ttf"
 
