@@ -32,11 +32,29 @@
 
 ---
 
-### Featured: my AI + WSL stack
+### Featured
 
 <table>
   <tr>
-    <td width="50%" valign="top">
+    <td valign="top">
+      <h4><a href="https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs">BuildFlow ERP</a> · in production, in real use</h4>
+      <p>An AI-assisted ERP for building-material stores, designed and built solo, from the checkout counter to the finances.</p>
+      <p align="center">
+        <a href="https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs"><img src="assets/buildflow-store.webp" alt="BuildFlow point of sale showing a completed sale on the counter of a client's store" width="760"/></a>
+        <br/><sub>The first version of the front-end, running at a client's store. The repository has the redesigned one.</sub>
+      </p>
+      <ul>
+        <li>Point of sale: barcode, keyboard shortcuts, split payment, cash session and 80 mm receipt</li>
+        <li>Stock: NF-e XML import, warehouse addressing and labels</li>
+        <li>Finance: payables, receivables, cash flow and reports</li>
+        <li>AI assistant (Claude, OpenAI or local): answers questions about the store and runs tasks, and changes data only after you confirm</li>
+      </ul>
+      <p><a href="https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs">Front-end</a> · <a href="https://github.com/RobertoBarbosa-AurTTY/erp-buildflow-api-rest">REST API</a></p>
+      <sub>TypeScript · Next.js · React · Node.js · Express 5 · PostgreSQL</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
       <h4><a href="https://github.com/RobertoBarbosa-AurTTY/phx">Phoenix A (phx)</a></h4>
       <p>A platform for vibe coding, in a desktop window and in the terminal, over one engine in Rust.</p>
       <p align="center">
@@ -49,16 +67,6 @@
         <li>CodeTrust: checks an agent's work by what ran, not by what it says</li>
       </ul>
       <sub>Rust · TypeScript · Tauri</sub>
-    </td>
-    <td width="50%" valign="top">
-      <h4><a href="https://github.com/RobertoBarbosa-AurTTY/PhoenixOS-WSL">PhoenixOS-WSL</a></h4>
-      <p>Arch Linux for WSL2, built for AI-first development.</p>
-      <ul>
-        <li>Claude Code / opencode preconfigured</li>
-        <li>Agent memory in Obsidian</li>
-        <li>Terminal dashboard that surfaces production errors (Dozzle) and slow endpoints (Grafana)</li>
-      </ul>
-      <sub>Bash · Python · Arch Linux</sub>
     </td>
   </tr>
 </table>
@@ -103,8 +111,7 @@ WSL is the base, Phoenix is the interface, and Obsidian memory plus MCP integrat
 
 | Project | Description |
 |:--|:--|
-| [**BuildFlow API**](https://github.com/RobertoBarbosa-AurTTY/erp-buildflow-api-rest) | REST API behind BuildFlow: MVC with file-based routing, zod-validated requests and responses, OpenAPI 3.1 / Swagger generated from the same schemas, JWT roles and integration tests on a separate database. [Live Swagger](https://buildflow-api-6xt4.onrender.com/docs). <br/><sub>TypeScript · Node.js · Express 5 · PostgreSQL · zod · Docker</sub> |
-| [**BuildFlow ERP**](https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs) | ERP for building-material stores: full-screen POS, inventory with warehouse addressing, NF-e XML import, payables/receivables, cash flow and an AI assistant. CI on GitHub Actions. <br/><sub>TypeScript · Next.js · React · Netlify</sub> |
+| [**PhoenixOS-WSL**](https://github.com/RobertoBarbosa-AurTTY/PhoenixOS-WSL) | Arch Linux for WSL2, built for AI-first development: Claude Code / opencode preconfigured, agent memory in Obsidian and a terminal dashboard for production errors and slow endpoints. <br/><sub>Bash · Python · Arch Linux</sub> |
 | [**freebsd-bspwm**](https://github.com/RobertoBarbosa-AurTTY/freebsd-bspwm-aurtty) | Reproducible FreeBSD 14/15 post-install that turns a clean system into a bspwm workstation for development, networking and security, with databases in jails and rollback-safe updates. <br/><sub>POSIX sh · FreeBSD · GPL-3.0</sub> |
 | [**sofadeck**](https://github.com/RobertoBarbosa-AurTTY/sofadeck) | Control your Linux PC from the couch: the phone becomes its speaker, touchpad, keyboard and gamepad. No app, no cloud, one Python file. <br/><sub>Python · JavaScript · Web Components</sub> |
 | [**pixel-trophies**](https://github.com/RobertoBarbosa-AurTTY/pixel-trophies) | Dark pixel-art trophies for a GitHub profile README, ranks C to SSS: one dependency-free Python file that draws pure SVG in your own GitHub Action (the ones below). <br/><sub>Python · SVG · GitHub Actions</sub> |
