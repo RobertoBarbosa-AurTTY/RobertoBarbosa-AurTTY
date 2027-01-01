@@ -40,14 +40,14 @@
       <h4><a href="https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs">BuildFlow ERP</a> · in production, in real use</h4>
       <p>An AI-assisted ERP for building-material stores, designed and built solo, from the checkout counter to the finances.</p>
       <p align="center">
-        <a href="https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs"><img src="assets/buildflow-store.webp" alt="BuildFlow point of sale showing a completed sale on the counter of a client's store" width="360"/></a>
-        <br/><sub>The first version of the front-end, running at a client's store. The repository has the redesigned one.</sub>
+        <a href="https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs"><img src="assets/buildflow-store.webp" alt="BuildFlow point of sale showing a completed sale on the counter of a client's store" width="300"/></a>
+        <br/><sub>First version, at a client's store. The repository has the new one.</sub>
       </p>
       <ul>
-        <li>Point of sale: barcode, keyboard shortcuts, split payment, cash session and 80 mm receipt</li>
-        <li>Stock: NF-e XML import, warehouse addressing and labels</li>
+        <li>Point of sale: barcode, shortcuts, split payment and receipt</li>
+        <li>Stock: NF-e import, warehouse addressing and labels</li>
         <li>Finance: payables, receivables, cash flow and reports</li>
-        <li>AI assistant (Claude, OpenAI or local): answers questions about the store and runs tasks, and changes data only after you confirm</li>
+        <li>AI assistant: answers about the store and runs tasks, and changes data only after you confirm</li>
       </ul>
       <p><a href="https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs">Front-end</a> · <a href="https://github.com/RobertoBarbosa-AurTTY/erp-buildflow-api-rest">REST API</a> · <a href="https://buildflow-erp.netlify.app/login/">Live demo</a></p>
       <sub>TypeScript · Next.js · React · Node.js · Express 5 · PostgreSQL</sub>
@@ -56,7 +56,9 @@
       <h4><a href="https://github.com/RobertoBarbosa-AurTTY/phx">Phoenix A (phx)</a></h4>
       <p>A platform for vibe coding, in a desktop window and in the terminal, over one engine in Rust.</p>
       <p align="center">
-        <a href="https://github.com/RobertoBarbosa-AurTTY/phx"><img src="https://raw.githubusercontent.com/RobertoBarbosa-AurTTY/phx/main/apps/desktop/icons/icon.png" alt="Phoenix A icon, an anglerfish with a glowing lure" width="160"/></a>
+        <a href="https://github.com/RobertoBarbosa-AurTTY/phx"><img src="https://raw.githubusercontent.com/RobertoBarbosa-AurTTY/phx/main/apps/desktop/icons/icon.png" alt="Phoenix A icon, an anglerfish with a glowing lure" width="90"/></a>
+        <br/>
+        <a href="https://github.com/RobertoBarbosa-AurTTY/phx"><img src="https://raw.githubusercontent.com/RobertoBarbosa-AurTTY/phx/main/docs/media/agentops.webp" alt="AgentOps in Phoenix A: an orchestrator and three agents, the last one waiting for the other two" width="260"/></a>
       </p>
       <ul>
         <li>Architecture and Studio: draw the parts of the project and its screens, and the agents build from them</li>
