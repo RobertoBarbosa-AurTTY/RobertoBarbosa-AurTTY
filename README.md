@@ -36,11 +36,11 @@
 
 <table>
   <tr>
-    <td valign="top">
+    <td width="50%" valign="top">
       <h4><a href="https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs">BuildFlow ERP</a> · in production, in real use</h4>
       <p>An AI-assisted ERP for building-material stores, designed and built solo, from the checkout counter to the finances.</p>
       <p align="center">
-        <a href="https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs"><img src="assets/buildflow-store.webp" alt="BuildFlow point of sale showing a completed sale on the counter of a client's store" width="760"/></a>
+        <a href="https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs"><img src="assets/buildflow-store.webp" alt="BuildFlow point of sale showing a completed sale on the counter of a client's store" width="360"/></a>
         <br/><sub>The first version of the front-end, running at a client's store. The repository has the redesigned one.</sub>
       </p>
       <ul>
@@ -52,9 +52,7 @@
       <p><a href="https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs">Front-end</a> · <a href="https://github.com/RobertoBarbosa-AurTTY/erp-buildflow-api-rest">REST API</a> · <a href="https://buildflow-erp.netlify.app/login/">Live demo</a></p>
       <sub>TypeScript · Next.js · React · Node.js · Express 5 · PostgreSQL</sub>
     </td>
-  </tr>
-  <tr>
-    <td valign="top">
+    <td width="50%" valign="top">
       <h4><a href="https://github.com/RobertoBarbosa-AurTTY/phx">Phoenix A (phx)</a></h4>
       <p>A platform for vibe coding, in a desktop window and in the terminal, over one engine in Rust.</p>
       <p align="center">
