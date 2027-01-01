@@ -49,7 +49,7 @@
         <li>Finance: payables, receivables, cash flow and reports</li>
         <li>AI assistant (Claude, OpenAI or local): answers questions about the store and runs tasks, and changes data only after you confirm</li>
       </ul>
-      <p><a href="https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs">Front-end</a> · <a href="https://github.com/RobertoBarbosa-AurTTY/erp-buildflow-api-rest">REST API</a></p>
+      <p><a href="https://github.com/RobertoBarbosa-AurTTY/erp_buildflow_nextjs">Front-end</a> · <a href="https://github.com/RobertoBarbosa-AurTTY/erp-buildflow-api-rest">REST API</a> · <a href="https://buildflow-erp.netlify.app/login/">Live demo</a></p>
       <sub>TypeScript · Next.js · React · Node.js · Express 5 · PostgreSQL</sub>
     </td>
   </tr>
