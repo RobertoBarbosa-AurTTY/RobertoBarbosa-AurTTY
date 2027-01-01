@@ -58,7 +58,7 @@
       <p align="center">
         <a href="https://github.com/RobertoBarbosa-AurTTY/phx"><img src="https://raw.githubusercontent.com/RobertoBarbosa-AurTTY/phx/main/apps/desktop/icons/icon.png" alt="Phoenix A icon, an anglerfish with a glowing lure" width="90"/></a>
         <br/>
-        <a href="https://github.com/RobertoBarbosa-AurTTY/phx"><img src="https://raw.githubusercontent.com/RobertoBarbosa-AurTTY/phx/main/docs/media/agentops.webp" alt="AgentOps in Phoenix A: an orchestrator and three agents, the last one waiting for the other two" width="260"/></a>
+        <a href="https://github.com/RobertoBarbosa-AurTTY/phx"><img src="https://raw.githubusercontent.com/RobertoBarbosa-AurTTY/phx/main/docs/media/codegraph.webp" alt="CodeGraph in Phoenix A: the files of a project and which imports which" width="260"/></a>
       </p>
       <ul>
         <li>Architecture and Studio: draw the parts of the project and its screens, and the agents build from them</li>
